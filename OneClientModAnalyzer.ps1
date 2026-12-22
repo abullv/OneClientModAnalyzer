@@ -43,7 +43,7 @@ function Show-Cluster([IO.DirectoryInfo]$C) {
     $jars=@(Get-ChildItem -LiteralPath $modsDir -Filter '*.jar' -File -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object { Get-JarInfo $_ })
     $loaded=Get-LoadedList $C.FullName
     Write-Host ('  JARs present: ' + $jars.Count)
-    if ($run) { Write-Host ('  Running Java PID: ' + $run.PID) -ForegroundColor Green; if ($run.ModsPath) { Write-Host ('  -Dfabric.modsFolder: ' + $run.ModsPath + ' (normal Fabric setting)' -ForegroundColor Gray) } } else { Write-Host '  No running Java process matched this cluster.' -ForegroundColor Yellow }
+    if ($run) { Write-Host ('  Running Java PID: ' + $run.PID) -ForegroundColor Green; if ($run.ModsPath) { Write-Host ('  -Dfabric.modsFolder: ' + $run.ModsPath + ' (normal Fabric setting)') -ForegroundColor Gray } } else { Write-Host '  No running Java process matched this cluster.' -ForegroundColor Yellow }
     if ($loaded.Found) { Write-Host ('  Loader log: ' + $loaded.Path + ' (' + $loaded.Mods.Count + ' mods; written ' + $loaded.Time + ')') } else { Write-Host '  No Fabric loaded-mod list found; disk inventory is not proof of active mods.' -ForegroundColor Yellow }
     Write-Host ''; Write-Host '  HOTWIRE' -ForegroundColor Magenta
     $hot=@($jars | Where-Object { $_.Id -eq 'hotwire' -or $_.File -match '(?i)hotwire' }).Count -gt 0
