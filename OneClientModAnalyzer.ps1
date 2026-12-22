@@ -1,7 +1,7 @@
-# OneClient Mod Analyzer
-# Scans OneClient clusters for mods and loader logs.
-# Checks Hotwire's saved data and logs for add/remove activity.
-# I used some package names from P1AE and Yarp's analyzers; check any match by hand.
+
+
+
+
 
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $ErrorActionPreference = 'Continue'
