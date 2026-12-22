@@ -1,7 +1,7 @@
 # OneClient Mod Analyzer
-# Read-only inventory for Polyfrost OneClient clusters. No files are changed.
-# Hotwire history is reported only when retained state or explicit log entries exist.
-# Package indicators from P1AE and Yarp are review clues, not proof of cheating.
+# Scans OneClient clusters for mods and loader logs.
+# Checks Hotwire's saved data and logs for add/remove activity.
+# I used some package names from P1AE and Yarp's analyzers; check any match by hand.
 
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $ErrorActionPreference = 'Continue'
